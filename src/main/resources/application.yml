@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: stockroom-inventory-order-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:stockroom;DB_CLOSE_DELAY=-1}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Stockroom Inventory and Order Service
+    description: Inventory and order management with atomic stock reservation and idempotent order placement
+    version: 1.0.0
+
+logging:
+  level:
+    com.jodhsingh.stockroom: INFO
